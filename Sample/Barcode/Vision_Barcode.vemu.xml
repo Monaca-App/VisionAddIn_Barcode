@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<VisionEmulatorConfig>
+  <Channel Name="Vision_Barcode_Cam" Mode="SyntheticHttpMjpeg" Preset="BarcodeLabelWork" BindAddress="127.0.0.1" Port="18105" Width="640" Height="480">
+    <Steps>
+      <Step Name="Step1_OK" RelativeImagePath="TestImages\01_ok.png" ExpectedLabel="OK" WorkValue="LOT2026-0001" />
+      <Step Name="Step2_NG" RelativeImagePath="TestImages\02_ng.png" ExpectedLabel="NG" WorkValue="ERR" />
+    </Steps>
+  </Channel>
+</VisionEmulatorConfig>
