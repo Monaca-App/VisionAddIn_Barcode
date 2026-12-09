@@ -11,7 +11,7 @@
 [![Excel](https://img.shields.io/badge/Excel-2016%20%2F%202019%20%2F%202021%20%2F%20M365-green.svg)](https://www.microsoft.com/excel)
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-VisionAddIn%20Addon-orange.svg)]()
-[![Status](https://img.shields.io/badge/Status-Planned%20(Phase%201)-yellow.svg)]()
+[![Status](https://img.shields.io/badge/Status-Active%20(v0.9.7)-brightgreen.svg)]()
 
 ## 📖 概要
 
@@ -21,15 +21,15 @@
 
 > [!NOTE]
 > **公開ステータスおよび利用前提**  
-> 本アドオンは現在設計・開発中（Phase 1 / MVP 予定）の公開予定製品です。  
-> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作する選択購入型アドオン（対応ライセンスファイル：`VisionAddIn_Barcode.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作予定）として提供されます。詳細マニュアルは **[Barcode 取扱説明書](./Manual/Barcode/Barcode取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
+> 本アドオンは実装完了済み（Active / v0.9.7）の選択購入型アドオンです。  
+> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作します（対応ライセンスファイル：`VisionAddIn_Barcode.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）。詳細マニュアルは **[Barcode 取扱説明書](./Manual/Barcode/Barcode取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
 
 ---
 
 ## ✨ 主な機能・特徴
 
-1. **主要 1D / 2D シンボルを高速・高精度にデコード（`ZXing.Net` 採用）**
-   * QR コード、DataMatrix、Code128、Code39、JAN / EAN、ITF など製造現場の標準シンボルに幅広く対応します（Pure .NET 実装で外部ネイティブ依存なし）。
+1. **主要 1D / 2D シンボルを高速・高精度にデコード（`ZXing.Net` 動的連携 ＋ `.barcode.txt` サイドカーフォールバック）**
+   * `ExternalVisionSdkResolver` 経由で別途配置した `zxing.dll`（`ZXing.Net`）へ動的連携し、QR コード、DataMatrix、Code128、Code39、JAN / EAN、ITF など製造現場の標準シンボルをデコードできます。SDK 未配置時の検証環境でも `.barcode.txt` サイドカーファイルによるフォールバック読取に対応します。
 2. **ROI 限定スキャン ＆ タイムアウト付きリトライ読取**
    * 全画面スキャンだけでなく、特定 ROI（ラベル位置）へ限定した高速読取に対応。指定タイムアウト時間内の連続フレーム再試行により、ワークセット直後の揺れでも安定読取が可能です。
 3. **アノテーション枠付きエビデンス画像の自動生成**
@@ -52,8 +52,8 @@
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **必須本体** | [VisionAddIn](https://github.com/Monaca-App/VisionAddIn) |
-| **同梱エンジン** | `ZXing.Net`（ピュアマネージド .NET・外部ドライバ不要） |
-| **対応ライセンス** | `VisionAddIn_Barcode.License`（未配置時は 10 分間試用モード予定） |
+| **使用エンジン** | `ZXing.Net`（`ExternalVisionSdkResolver` による動的解決）＋ `.barcode.txt` サイドカーフォールバック |
+| **対応ライセンス** | `VisionAddIn_Barcode.License`（未配置時は 10 分間試用モード対応） |
 
 ---
 
