@@ -1,0 +1,19 @@
+; ==============================================================================
+; Vision Macro Script: VisionEmulator_Barcode
+; 目的: VisionEmulator 仮想ラベルカメラ (Port 18105) と連携したQR/バーコード読取サンプル
+; 生成AI: Antigravity
+; ==============================================================================
+
+COMMAND, "VisionEmulator_Barcode", "RESULT"
+; VisionEmulator 連携 QR・バーコード自動読取サンプル
+,PARAM, CAM_URL, Text, "仮想カメラURL", "http://127.0.0.1:18105/snapshot.png"
+,PARAM, CODE_FORMAT, Text, "コード形式", "QR"
+,PARAM, TIMEOUT_MS, Text, "タイムアウト(ms)", "3000"
+
+,SEQUENCE, 010, Cam_Open, "$CAM_URL$", "640x480", "Vision_Barcode_Cam"
+,SEQUENCE, 020, Cam_SetROI, "ROI_QR", "0.15,0.15,0.70,0.70"
+,SEQUENCE, 030, Cam_Capture, "FRAME_1"
+,SEQUENCE, 040, Vis_ReadBarcode, "ROI_QR", "$CODE_FORMAT$", "$TIMEOUT_MS$"
+,SEQUENCE, 050, Cam_PasteToCell, "G10:K20", "ANNOTATED", "FIT"
+,SEQUENCE, 060, Cam_Close
+,SEQUENCE, 070, Exit

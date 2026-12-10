@@ -15,25 +15,69 @@
 
 ## 📖 概要
 
-**VisionAddIn_Barcode** は、Excel 外観自動化アドイン **[VisionAddIn](https://github.com/Monaca-App/VisionAddIn)** 上で動作する **1D / 2D バーコード・QR コード読取専用アドオン（`VisionAnalysis.Barcode.dll`）** です。
+> [!TIP]
+> **専用ハンディスキャナ不要！1 台のカメラで「QR・バーコード読取 → 外観検査 → Excel 記録」をハンズフリー自動化！**  
+> **VisionAddIn_Barcode** を導入すると、基板や製品ラベルの **QR コード・DataMatrix・Code128・JAN（EAN）** など 17 種の 1D / 2D コードをカメラから高速に読み取り、シリアル番号やロット番号を Excel セルへ自動転記できます。  
+> スキャナの持ち替え作業をゼロにし、[DBAddIn](https://github.com/Monaca-App/DBAddIn) や [TermAddIn](https://github.com/Monaca-App/TermAddIn) と連携した完全トレーサビリティ検査を実現します。
 
-市販の USB カメラ（UVC）や固定カメラ映像から、基板や製品ラベルに印字された QR コード・DataMatrix・Code128・JAN コードなどを高速に自動読取りし、シリアル番号やロット番号を標準 `.xlsx` ワークシートの結果セルへ直接転記します。[DBAddIn](https://github.com/Monaca-App/DBAddIn) や [TermAddIn](https://github.com/Monaca-App/TermAddIn) と組み合わせることで、「QR 読取 ➔ 規格マスタ自動取得 ➔ 自動電気試験 ➔ トレーサビリティ DB 自動登録」の起点工程をハンズフリーで自動化できます。
+**VisionAddIn_Barcode** は、Excel 外観自動化アドイン **[VisionAddIn](https://github.com/Monaca-App/VisionAddIn)** 上で動作する **1D / 2D バーコード・QR コード読取専用アドオン（`VisionAnalysis.Barcode.dll`）** です。
 
 > [!NOTE]
 > **公開ステータスおよび利用前提**  
 > 本アドオンは実装完了済み（Active / v0.9.7）の選択購入型アドオンです。  
-> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作します（対応ライセンスファイル：`VisionAddIn_Barcode.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）。詳細マニュアルは **[Barcode 取扱説明書](./Manual/Barcode/Barcode取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
+> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作します（対応ライセンスファイル：`VisionAddIn_Barcode.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）。詳しい手順・光沢ラベル対策・フォーマットフィルタ活用法は **[Barcode 取扱説明書](./Manual/Barcode/Barcode取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
+
+---
+
+## 🌟 導入メリット（Before / After）
+
+| 比較項目 | 導入前（ハンディスキャナ手読み） | 導入後（VisionAddIn_Barcode 導入） |
+| :--- | :--- | :--- |
+| **作業動線・タクト** | ワーク設置 → スキャナを握る → 読む → 置く → 検査開始 | ワークを置いて実行 1 回で「コード読取＋外観検査＋記録」まで全自動 |
+| **別ラベルの誤読** | 隣接する別のバーコードを誤ってスキャンしてしまう | ROI 限定＋フォーマットフィルタ（例：`QR` 限定）で誤読をブロック |
+| **エラー原因の把握** | なぜ読めなかったのかが現場で分かりにくい | `NG:NOT_FOUND` / `NG:FORMAT_MISMATCH` / `NG:TIMEOUT` で明確に返却 |
+
+---
+
+## 🏭 こんな現場・業務におすすめ（活用シーン）
+
+| 現場・業務 | 対象シンボル | 具体的な活用イメージ |
+| :--- | :--- | :--- |
+| **製造ラインのトレーサビリティ管理** | `QR` / `DM`（DataMatrix） | 基板の 2D コードを読み取り、シリアル番号と検査成績書を自動紐付け |
+| **出荷梱包・箱詰め照合チェック** | `CODE128` / `JAN13` | 製品本体と外箱のバーコードを読み取り、入れ違いを自動検出 |
+| **部品受入・ロット番号転記** | `CODE128` / `CODE39` | リール・梱包袋のロット番号を受入台帳 Excel へ自動入力 |
+| **複数ラベルが貼られた製品の読み分け** | ROI 指定 ＋ 種別フィルタ | 製造番号（QR）と型番（Code128）を別々の ROI で確実に読み分け |
 
 ---
 
 ## ✨ 主な機能・特徴
 
-1. **主要 1D / 2D シンボルを高速・高精度にデコード（`ZXing.Net` 動的連携 ＋ `.barcode.txt` サイドカーフォールバック）**
-   * `ExternalVisionSdkResolver` 経由で別途配置した `zxing.dll`（`ZXing.Net`）へ動的連携し、QR コード、DataMatrix、Code128、Code39、JAN / EAN、ITF など製造現場の標準シンボルをデコードできます。SDK 未配置時の検証環境でも `.barcode.txt` サイドカーファイルによるフォールバック読取に対応します。
-2. **ROI 限定スキャン ＆ タイムアウト付きリトライ読取**
-   * 全画面スキャンだけでなく、特定 ROI（ラベル位置）へ限定した高速読取に対応。指定タイムアウト時間内の連続フレーム再試行により、ワークセット直後の揺れでも安定読取が可能です。
+1. **17 種の 1D / 2D シンボル対応 ＆ 種別フィルタ（`ZXing.Net` 動的連携 ＋ `.barcode.txt` フォールバック）**
+   * `QR` / `DataMatrix`（`DM`） / `Code128` / `Code39` / `Code93` / `JAN13`（`EAN13`） / `JAN8`（`EAN8`） / `UPC` / `PDF417` / `Aztec` / `ITF` / `Codabar` に対応。複数形式の区切り指定（例：`"QR|CODE128"`）や、SDK 未配置時の `.barcode.txt` サイドカー検証にも対応します。
+2. **「全画面スキャン」と「ROI 限定スキャン」の使い分け ＋ タイムアウト制御**
+   * ラベル位置が不定なら ROI 省略で全画面探索、位置が決まっているなら ROI 限定で高速読取。タイムアウト時間（ms）指定にも対応します。
 3. **アノテーション枠付きエビデンス画像の自動生成**
-   * 読取成功位置・デコード文字列・タイムスタンプを重畳した画像を生成し、`Cam_PasteToCell` で Excel 検査成績書へそのまま貼付できます。
+   * 読取結果と枠を重ねた画像を生成し、`Cam_PasteToCell` で Excel 検査成績書へそのまま貼付できます。
+
+---
+
+## 🚀 最短 3 ステップ導入イメージ ＆ マクロ記述例
+
+1. **カメラのピントをラベルに合わせて固定する（AF ロック）**
+2. **必要に応じてラベル位置に ROI を登録する（全画面なら省略可）**
+3. **Excel シートから `Vis_ReadBarcode` を実行するだけ！**
+
+```csv
+,SEQUENCE, 010, Cam_Open, "FILE:.\TestImages"
+,SEQUENCE, 020, Cam_SetROI, "ROI_QR", "0.20,0.20,0.60,0.60"
+,SEQUENCE, 030, Cam_Capture
+,SEQUENCE, 040, Vis_ReadBarcode, "ROI_QR", "QR", "3000"
+,SEQUENCE, 050, Cam_PasteToCell, "B10", "320,240"
+,SEQUENCE, 060, Cam_Close
+```
+
+* **成功時のセル出力例**: `OK: LOT2026-0001`
+* **失敗時のセル出力例**: `NG:NOT_FOUND` ／ `NG:FORMAT_MISMATCH` ／ `NG:TIMEOUT`
 
 ---
 
@@ -41,7 +85,7 @@
 
 | コマンド名 | 引数（Param 1 〜 Param 3） | 結果セル戻り値 | 主な用途 |
 | :--- | :--- | :--- | :--- |
-| **`Vis_ReadBarcode`** | `P1`: ROI 名（省略時は全画面）<br>`P2`: 形式（`AUTO` / `QR` / `DM` / `CODE128` 等）<br>`P3`: タイムアウト ms | 読取文字列 ／ `NG:NOT_FOUND` | 製品シリアル・品番・ロット番号の自動読取とセル転記 |
+| **`Vis_ReadBarcode`** | `P1`: ROI 名（省略時は全画面）<br>`P2`: 形式フィルタ（`AUTO` / `QR` / `DM` / `CODE128` / `JAN13` 等、複数区切り可）<br>`P3`: タイムアウト ms（任意） | `OK: <読取文字列>` ／ `NG:NOT_FOUND` ／ `NG:FORMAT_MISMATCH` ／ `NG:TIMEOUT` | 製品シリアル・品番・ロット番号の自動読取とセル転記 |
 
 ---
 
@@ -75,5 +119,6 @@
 
 * **開発元**: [Monaca アプリ工房 (Monaca App Store)](https://github.com/Monaca-App/store)
 * **本体製品ページ**: [VisionAddIn - Excel 検査工程・外観自動化アドイン](https://github.com/Monaca-App/VisionAddIn)
+* **詳細マニュアル**: [Barcode 取扱説明書](./Manual/Barcode/Barcode取扱説明書.Md)
 * **Copyright**: Copyright (C) Monaca App Store 2026 All rights reserved.
 * **お問い合わせ**: ご要望やお問い合わせは GitHub の Issue までお気軽にご連絡ください。

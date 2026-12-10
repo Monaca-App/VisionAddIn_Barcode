@@ -1,6 +1,12 @@
-ï»¿COMMAND, "Vision_Barcode", "RESULT"
-; 1D/2D ãƒãƒ¼ã‚³ãƒ¼ãƒ‰ãƒ»QR ã‚³ãƒ¼ãƒ‰èª­å–ã‚µãƒ³ãƒ—ãƒ«
-,PARAM, IMG_DIR, Text, "ãƒ†ã‚¹ãƒˆç”»åƒãƒ•ã‚©ãƒ«ãƒ€", "FILE:.\TestImages"
+; ==============================================================================
+; Vision Macro Script: Vision_Barcode
+; ¶¬AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
+COMMAND, "Vision_Barcode", "RESULT"
+; 1D/2D ƒo[ƒR[ƒhEQR ƒR[ƒh“ÇæƒTƒ“ƒvƒ‹
+,PARAM, IMG_DIR, Text, "ƒeƒXƒg‰æ‘œƒtƒHƒ‹ƒ_", "FILE:.\TestImages"
+
 ,SEQUENCE, 010, Cam_Open, "$IMG_DIR$", "640x480", "Cam_Barcode"
 ,SEQUENCE, 020, Cam_SetROI, "ROI_MAIN", "0.15,0.15,0.70,0.70"
 ,SEQUENCE, 030, Cam_Capture, "FRAME_1"
