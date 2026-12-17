@@ -115,6 +115,54 @@
 
 ---
 
+## 🚀 インストール・セットアップ手順
+
+<a href="https://github.com/Monaca-App/VisionAddIn_Barcode/raw/main/Setup/VisionAddIn_Barcode_Setup.zip" title="クリックするとセットアッププログラム一式をダウンロードします">
+  <img src="images/Monaca_app_get.jpg" width="140" alt="プログラム（入手）" />
+</a>
+
+> 上記の **「プログラム（入手）」アイコン** をクリックすると、セットアッププログラム一式（[`VisionAddIn_Barcode_Setup.zip`](https://github.com/Monaca-App/VisionAddIn_Barcode/raw/main/Setup/VisionAddIn_Barcode_Setup.zip)）が直接ダウンロードされます。展開後、`VisionAnalysis.Barcode\setup.exe`（または `VisionAnalysis.Barcode.Setup.msi`）を実行してください。
+
+> [!IMPORTANT]
+> **導入前提**  
+> 本エクステンションを利用するには、事前に **[VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn)** （`Vision.Setup` および `VisionAddIn.Setup`）をインストールしておく必要があります。
+
+### 配布アーカイブ（本リポジトリ `Setup/` 配下）
+
+* **アーカイブ**: [`Setup/VisionAddIn_Barcode_Setup.zip`](https://github.com/Monaca-App/VisionAddIn_Barcode/raw/main/Setup/VisionAddIn_Barcode_Setup.zip)（収録内容: `VisionAnalysis.Barcode/setup.exe`, `VisionAnalysis.Barcode/VisionAnalysis.Barcode.Setup.msi`）
+
+### 導入ステップ
+
+1. **Microsoft Excel** および **Vision** をすべて終了します。
+2. ダウンロードした **`VisionAddIn_Barcode_Setup.zip`** を展開し、 **`VisionAnalysis.Barcode/`** フォルダ内の **`setup.exe`** （または **`VisionAnalysis.Barcode.Setup.msi`** ）を実行します。
+   * ※ 管理者権限（UAC 承認）が必要です。Windows SmartScreen の警告が表示された場合は、「詳細情報」→「実行」をクリックして続行してください。
+   * ※ 拡張 DLL は `C:\Program Files (x86)\Monaca_App_Store\Monaca Common\` へ、サンプル資材は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\VisionAddIn\Read\Barcode\` へ配置されます。
+3. インストール完了後、Excel（または `Vision.exe`）を起動し、`Vis_ReadBarcode` コマンドが利用可能であることを確認します。
+
+### アンインストール手順
+* Windows の「設定」>「アプリ」>「インストールされているアプリ」から **`Monaca VisionAnalysis.Barcode`** を選択してアンインストールしてください。
+
+---
+
+## 💳 ライセンス・購入プラン（VisionAddIn_Barcode）
+
+> [!NOTE]
+> **試用動作およびオンライン決済について**  
+> ライセンス未配置・無効時は、Excel アドイン（`VisionAddIn`）・`Vision.exe` 単体起動ともに 10 分間の期間限定版として動作します（10 分超過後は未保有機能のみスルー／ロック）。  
+> 用途や利用期間に合わせて、一括購入（買い切り）またはサブスクリプション（月額・週額）からお選びいただけます。メールアドレスの誤入力によるライセンス不着を防ぐため、 **事前のメールアドレス確認** を行った上で、 **Stripe** による安全なオンライン決済へご案内いたします（表記価格はすべて税別です）。
+
+| プラン | 価格（税別） | お支払い・お申込み |
+| :--- | :---: | :---: |
+| **一括購入（買い切りライセンス）**<br>無期限で永続利用できるライセンスです。 | **¥49,000** | [👉 一括購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=vision_barcode) |
+| **月額サブスクリプション**<br>月単位で利用できる定期プランです。中長期のプロジェクトにおすすめです。 | **¥4,400** / 月 | [👉 月額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=vision_barcode) |
+| **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥1,500** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=vision_barcode) |
+
+* ※ **ライセンスファイル名**: `VisionAddIn_Barcode.License`
+* ※ **推奨配置先**: `%USERPROFILE%\Desktop\Monaca\License\VisionAddIn_Barcode.License`（または `%USERPROFILE%\Desktop\Monaca\VisionAddIn_Barcode.License`、`VisionEmulator` と共用可能）
+* ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ。ご購入前の `whoami` 確認手順は [VisionAddIn 本体 README](https://github.com/Monaca-App/VisionAddIn) をご参照ください）
+
+---
+
 ## 📄 ライセンス & サポート
 
 * **開発元**: [Monaca アプリ工房 (Monaca App Store)](https://github.com/Monaca-App/store)
